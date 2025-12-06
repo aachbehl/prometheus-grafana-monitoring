@@ -1,0 +1,14 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: 'print-all'
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 2m
+
+receivers:
+  - name: 'print-all'
+    webhook_configs:
+      - url: 'http://localhost:9093/'   # noop receiver (Alertmanager UI will show alerts)
+
